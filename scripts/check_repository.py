@@ -92,13 +92,16 @@ def main():
     citation = (ROOT/'CITATION.cff').read_text()
     assert 'cff-version: 1.2.0' in citation and 'given-names: Ruge' in citation
     readme = (ROOT/'README.md').read_text()
-    purpose_notice = (
-        'The manuscript is being written. '
-        'For questions, please contact Ruge Lin at '
-        '[gogoko699@gmail.com](mailto:gogoko699@gmail.com).'
+    contact = '[gogoko699@gmail.com](mailto:gogoko699@gmail.com).'
+    readme_notice = (
+        'This repository serves as a record of the work and a guide for the author’s '
+        'self-directed learning. For discussion or potential collaboration, please contact '
+        'Ruge Lin at ' + contact
     )
-    for name in ('README.md', 'llms.txt', 'AGENTS.md'):
-        assert purpose_notice in (ROOT/name).read_text(), f'Missing purpose and contact notice in {name}'
+    assert readme_notice in readme, 'Missing purpose and contact notice in README.md'
+    guidance_notice = 'The manuscript is being written. For questions, please contact Ruge Lin at ' + contact
+    for name in ('llms.txt', 'AGENTS.md'):
+        assert guidance_notice in (ROOT/name).read_text(), f'Missing purpose and contact notice in {name}'
     assert '## Purpose and contact' in readme
     assert 'mailto:gogoko699@gmail.com' in readme
     assert 'Copyright (c) 2026 Ruge Lin' in (ROOT/'LICENSE').read_text()
